@@ -31,6 +31,7 @@ public class inicial extends javax.swing.JPanel {
 
         painelConteudo.add(new TelaInicial(), "inicio");
         painelConteudo.add(new TelaAlunos(), "alunos");
+        painelConteudo.add(new TelaProfessores(), "professores");
 
         cardLayout.show(painelConteudo, "inicio");
     }
@@ -166,6 +167,7 @@ public class inicial extends javax.swing.JPanel {
 
     private void ProfessoresActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ProfessoresActionPerformed
         // TODO add your handling code here:
+        cardLayout.show(painelConteudo, "professores");
     }//GEN-LAST:event_ProfessoresActionPerformed
 
     private void TurmasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TurmasActionPerformed

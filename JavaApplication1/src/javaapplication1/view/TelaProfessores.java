@@ -3,6 +3,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package javaapplication1.view;
+import java.util.ArrayList;
+import java.util.List;
+import javaapplication1.model.Aluno;
 
 /**
  *
@@ -15,6 +18,31 @@ public class TelaProfessores extends javax.swing.JPanel {
      */
     public TelaProfessores() {
         initComponents();
+        
+        
+        
+        
+    javax.swing.table.DefaultTableCellRenderer cabecalho =
+    new javax.swing.table.DefaultTableCellRenderer();
+    cabecalho.setBackground(new java.awt.Color(23, 43, 77));
+    cabecalho.setForeground(java.awt.Color.WHITE);
+    
+
+        
+    tableProf.getTableHeader().setDefaultRenderer(cabecalho);
+    tableProf.getTableHeader().setPreferredSize(new java.awt.Dimension(0, 34));
+    tableProf.getTableHeader().setReorderingAllowed(false);
+
+    // Só linhas horizontais, em cinza claro
+    tableProf.setShowVerticalLines(false);
+    tableProf.setShowHorizontalLines(true);
+    tableProf.setGridColor(new java.awt.Color(219, 227, 236));
+
+    // Largura: Matrícula, Nome, CPF, Telefone, Turma
+    int[] larguras = {125, 200, 165, 155, 100};
+    for (int i = 0; i < larguras.length; i++) {
+        tableProf.getColumnModel().getColumn(i).setPreferredWidth(larguras[i]);
+    }
     }
 
     /**
@@ -26,19 +54,164 @@ public class TelaProfessores extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        editarProfessor = new javax.swing.JButton();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        pesquisaProfessor = new javax.swing.JTextField();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        tableProf = new javax.swing.JTable();
+        novoProfessor = new javax.swing.JButton();
+        excluirProfessor = new javax.swing.JButton();
+
+        setBackground(new java.awt.Color(241, 245, 249));
+
+        editarProfessor.setBackground(new java.awt.Color(49, 90, 134));
+        editarProfessor.setForeground(new java.awt.Color(255, 255, 255));
+        editarProfessor.setText("Editar");
+        editarProfessor.addActionListener(this::editarProfessorActionPerformed);
+
+        jLabel1.setBackground(new java.awt.Color(23, 43, 77));
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(23, 43, 77));
+        jLabel1.setText("Professores");
+
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(23, 43, 77));
+        jLabel2.setText("Pesquisar por nome");
+
+        pesquisaProfessor.setBackground(new java.awt.Color(241, 245, 249));
+        pesquisaProfessor.setForeground(new java.awt.Color(23, 43, 77));
+        pesquisaProfessor.addActionListener(this::pesquisaProfessorActionPerformed);
+
+        tableProf.setBackground(new java.awt.Color(255, 255, 255));
+        tableProf.setForeground(new java.awt.Color(30, 41, 59));
+        tableProf.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
+            },
+            new String [] {
+                "Código", "Nome", "CPF", "Telefone", "Disciplina"
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
+            };
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        tableProf.setRowHeight(30);
+        tableProf.setSelectionBackground(new java.awt.Color(214, 230, 247));
+        tableProf.setSelectionForeground(new java.awt.Color(30, 41, 59));
+        jScrollPane2.setViewportView(tableProf);
+
+        novoProfessor.setBackground(new java.awt.Color(49, 90, 134));
+        novoProfessor.setForeground(new java.awt.Color(255, 255, 255));
+        novoProfessor.setText("Novo professor");
+        novoProfessor.addActionListener(this::novoProfessorActionPerformed);
+
+        excluirProfessor.setBackground(new java.awt.Color(153, 0, 0));
+        excluirProfessor.setForeground(new java.awt.Color(255, 255, 255));
+        excluirProfessor.setText("Excluir");
+        excluirProfessor.addActionListener(this::excluirProfessorActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(83, 83, 83)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(editarProfessor, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(excluirProfessor, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 478, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(pesquisaProfessor, javax.swing.GroupLayout.PREFERRED_SIZE, 362, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(novoProfessor, javax.swing.GroupLayout.PREFERRED_SIZE, 131, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                        .addComponent(jLabel1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jLabel2, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                .addContainerGap(86, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(21, 21, 21)
+                .addComponent(jLabel1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel2)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(pesquisaProfessor, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(novoProfessor, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 207, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(27, 27, 27)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(editarProfessor, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(excluirProfessor, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(35, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void editarProfessorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_editarProfessorActionPerformed
+    
+ 
+        
+    }//GEN-LAST:event_editarProfessorActionPerformed
+
+    private void pesquisaProfessorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pesquisaProfessorActionPerformed
+        // TODO add your handling code here:
+    String texto = pesquisaProfessor.getText().trim();
+
+    if (texto.isEmpty()) {
+        tableProf.setRowSorter(null);  
+        return;
+    }
+
+    javax.swing.table.TableRowSorter<javax.swing.table.TableModel> filtro =
+            new javax.swing.table.TableRowSorter<>(tableProf.getModel());
+
+    filtro.setRowFilter(javax.swing.RowFilter.regexFilter(
+            "(?iu)" + java.util.regex.Pattern.quote(texto), 1));
+
+    tableProf.setRowSorter(filtro);
+   
+    }//GEN-LAST:event_pesquisaProfessorActionPerformed
+
+    private void novoProfessorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_novoProfessorActionPerformed
+        // TODO add your handling code here:
+ 
+    }//GEN-LAST:event_novoProfessorActionPerformed
+
+    private void excluirProfessorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_excluirProfessorActionPerformed
+        // TODO add your handling code here:
+   
+    }//GEN-LAST:event_excluirProfessorActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton editarProfessor;
+    private javax.swing.JButton excluirProfessor;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JButton novoProfessor;
+    private javax.swing.JTextField pesquisaProfessor;
+    private javax.swing.JTable tableProf;
     // End of variables declaration//GEN-END:variables
 }

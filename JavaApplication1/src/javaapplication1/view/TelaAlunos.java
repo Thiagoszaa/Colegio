@@ -69,7 +69,7 @@ public class TelaAlunos extends javax.swing.JPanel {
         jTable1 = new javax.swing.JTable();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
+        pesquisarAluno = new javax.swing.JTextField();
         jScrollPane2 = new javax.swing.JScrollPane();
         tabelaAlunos = new javax.swing.JTable();
         novoAluno1 = new javax.swing.JButton();
@@ -101,9 +101,9 @@ public class TelaAlunos extends javax.swing.JPanel {
         jLabel2.setForeground(new java.awt.Color(23, 43, 77));
         jLabel2.setText("Pesquisar por nome");
 
-        jTextField1.setBackground(new java.awt.Color(241, 245, 249));
-        jTextField1.setForeground(new java.awt.Color(23, 43, 77));
-        jTextField1.addActionListener(this::jTextField1ActionPerformed);
+        pesquisarAluno.setBackground(new java.awt.Color(241, 245, 249));
+        pesquisarAluno.setForeground(new java.awt.Color(23, 43, 77));
+        pesquisarAluno.addActionListener(this::pesquisarAlunoActionPerformed);
 
         tabelaAlunos.setBackground(new java.awt.Color(255, 255, 255));
         tabelaAlunos.setForeground(new java.awt.Color(30, 41, 59));
@@ -170,7 +170,7 @@ public class TelaAlunos extends javax.swing.JPanel {
                             .addComponent(jLabel2)
                             .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 117, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(layout.createSequentialGroup()
-                                .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 362, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(pesquisarAluno, javax.swing.GroupLayout.PREFERRED_SIZE, 362, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(18, 18, 18)
                                 .addComponent(novoAluno1, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(layout.createSequentialGroup()
@@ -191,7 +191,7 @@ public class TelaAlunos extends javax.swing.JPanel {
                 .addComponent(jLabel2)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(pesquisarAluno, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(novoAluno1, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 207, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -214,9 +214,9 @@ public class TelaAlunos extends javax.swing.JPanel {
     }
     }//GEN-LAST:event_novoAluno1ActionPerformed
 
-    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
+    private void pesquisarAlunoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pesquisarAlunoActionPerformed
         // TODO add your handling code here:
-         String texto = jTextField1.getText().trim();
+         String texto = pesquisarAluno.getText().trim();
 
     if (texto.isEmpty()) {
         tabelaAlunos.setRowSorter(null);  
@@ -230,7 +230,7 @@ public class TelaAlunos extends javax.swing.JPanel {
             "(?iu)" + java.util.regex.Pattern.quote(texto), 1));
 
     tabelaAlunos.setRowSorter(filtro);
-    }//GEN-LAST:event_jTextField1ActionPerformed
+    }//GEN-LAST:event_pesquisarAlunoActionPerformed
 
     private void editarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_editarActionPerformed
            int linha = tabelaAlunos.getSelectedRow();
@@ -282,8 +282,8 @@ if (resposta == javax.swing.JOptionPane.YES_OPTION) {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTable jTable1;
-    private javax.swing.JTextField jTextField1;
     private javax.swing.JButton novoAluno1;
+    private javax.swing.JTextField pesquisarAluno;
     private javax.swing.JTable tabelaAlunos;
     private javax.swing.JButton verNotas;
     // End of variables declaration//GEN-END:variables
