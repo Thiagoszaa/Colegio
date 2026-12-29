@@ -6,18 +6,22 @@ package javaapplication1.view;
 import java.util.ArrayList;
 import java.util.List;
 import javaapplication1.model.Aluno;
+import javaapplication1.service.AlunoService;
+
 
 /**
  *
  * @author thiag
  */
 public class TelaProfessores extends javax.swing.JPanel {
-
+private final FiltroTabela filtro;
     /**
      * Creates new form TelaProfessores
      */
     public TelaProfessores() {
         initComponents();
+        filtro = new FiltroTabela(tableProf, pesquisaProfessor, 1);
+        
         
         
         
@@ -42,6 +46,7 @@ public class TelaProfessores extends javax.swing.JPanel {
     int[] larguras = {125, 200, 165, 155, 100};
     for (int i = 0; i < larguras.length; i++) {
         tableProf.getColumnModel().getColumn(i).setPreferredWidth(larguras[i]);
+        ((javax.swing.table.DefaultTableModel) tableProf.getModel()).setRowCount(0);
     }
     }
 
@@ -62,6 +67,8 @@ public class TelaProfessores extends javax.swing.JPanel {
         tableProf = new javax.swing.JTable();
         novoProfessor = new javax.swing.JButton();
         excluirProfessor = new javax.swing.JButton();
+        Exportar = new javax.swing.JButton();
+        Limpar = new javax.swing.JButton();
 
         setBackground(new java.awt.Color(241, 245, 249));
 
@@ -118,13 +125,23 @@ public class TelaProfessores extends javax.swing.JPanel {
 
         novoProfessor.setBackground(new java.awt.Color(49, 90, 134));
         novoProfessor.setForeground(new java.awt.Color(255, 255, 255));
-        novoProfessor.setText("Novo professor");
+        novoProfessor.setText("+ Novo professor");
         novoProfessor.addActionListener(this::novoProfessorActionPerformed);
 
         excluirProfessor.setBackground(new java.awt.Color(153, 0, 0));
         excluirProfessor.setForeground(new java.awt.Color(255, 255, 255));
         excluirProfessor.setText("Excluir");
         excluirProfessor.addActionListener(this::excluirProfessorActionPerformed);
+
+        Exportar.setBackground(new java.awt.Color(241, 245, 249));
+        Exportar.setForeground(new java.awt.Color(49, 90, 134));
+        Exportar.setText("Exportar");
+        Exportar.addActionListener(this::ExportarActionPerformed);
+
+        Limpar.setBackground(new java.awt.Color(241, 245, 249));
+        Limpar.setForeground(new java.awt.Color(49, 90, 134));
+        Limpar.setText("Limpar");
+        Limpar.addActionListener(this::LimparActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -134,37 +151,53 @@ public class TelaProfessores extends javax.swing.JPanel {
                 .addGap(83, 83, 83)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(editarProfessor, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(excluirProfessor, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 478, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(jScrollPane2, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(pesquisaProfessor, javax.swing.GroupLayout.PREFERRED_SIZE, 362, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(Limpar, javax.swing.GroupLayout.PREFERRED_SIZE, 82, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(editarProfessor, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(excluirProfessor, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(118, 118, 118)
+                                .addComponent(Exportar, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(0, 31, Short.MAX_VALUE)))
+                        .addGap(99, 99, 99))
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(pesquisaProfessor, javax.swing.GroupLayout.PREFERRED_SIZE, 362, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(novoProfessor, javax.swing.GroupLayout.PREFERRED_SIZE, 131, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                        .addComponent(jLabel1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jLabel2, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                .addContainerGap(86, Short.MAX_VALUE))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addComponent(jLabel1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jLabel2, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(221, 221, 221)
+                        .addComponent(novoProfessor, javax.swing.GroupLayout.PREFERRED_SIZE, 131, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(21, 21, 21)
-                .addComponent(jLabel1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jLabel2)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(21, 21, 21)
+                        .addComponent(jLabel1)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(jLabel2))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(novoProfessor, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(pesquisaProfessor, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(novoProfessor, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(Limpar, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 207, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(27, 27, 27)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(editarProfessor, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(excluirProfessor, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(35, Short.MAX_VALUE))
+                    .addComponent(excluirProfessor, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(Exportar, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(29, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
@@ -176,21 +209,7 @@ public class TelaProfessores extends javax.swing.JPanel {
 
     private void pesquisaProfessorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pesquisaProfessorActionPerformed
         // TODO add your handling code here:
-    String texto = pesquisaProfessor.getText().trim();
-
-    if (texto.isEmpty()) {
-        tableProf.setRowSorter(null);  
-        return;
-    }
-
-    javax.swing.table.TableRowSorter<javax.swing.table.TableModel> filtro =
-            new javax.swing.table.TableRowSorter<>(tableProf.getModel());
-
-    filtro.setRowFilter(javax.swing.RowFilter.regexFilter(
-            "(?iu)" + java.util.regex.Pattern.quote(texto), 1));
-
-    tableProf.setRowSorter(filtro);
-   
+        filtro.aplicar();
     }//GEN-LAST:event_pesquisaProfessorActionPerformed
 
     private void novoProfessorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_novoProfessorActionPerformed
@@ -203,8 +222,68 @@ public class TelaProfessores extends javax.swing.JPanel {
    
     }//GEN-LAST:event_excluirProfessorActionPerformed
 
+    private void ExportarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ExportarActionPerformed
+        // TODO add your handling code here:
+        if (tableProf.getRowCount() == 0) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Não há professores para exportar.");
+            return;
+        }
+        
+        javax.swing.JFileChooser seletor = new javax.swing.JFileChooser();
+        seletor.setSelectedFile(new java.io.File("professores.csv"));
+        if (seletor.showSaveDialog(this) != javax.swing.JFileChooser.APPROVE_OPTION) {
+            return;   // a pessoa cancelou
+        }
+
+        java.io.File arquivo = seletor.getSelectedFile();
+        if (!arquivo.getName().toLowerCase().endsWith(".csv")) {
+            arquivo = new java.io.File(arquivo.getPath() + ".csv");
+        }
+
+        if (arquivo.exists()) {
+            int resposta = javax.swing.JOptionPane.showConfirmDialog(this,
+                "O arquivo já existe. Substituir?", "Exportar",
+                javax.swing.JOptionPane.YES_NO_OPTION);
+            if (resposta != javax.swing.JOptionPane.YES_OPTION) {
+                return;
+            }
+        }
+
+        StringBuilder csv = new StringBuilder("\uFEFF");   // faz o Excel ler os acentos
+
+        for (int c = 0; c < tableProf.getColumnCount(); c++) {
+            csv.append(tableProf.getColumnName(c)).append(";");
+        }
+        csv.append("\r\n");
+
+        for (int l = 0; l < tableProf.getRowCount(); l++) {
+            for (int c = 0; c < tableProf.getColumnCount(); c++) {
+                String valor = String.valueOf(tableProf.getValueAt(l, c));
+                csv.append("\"").append(valor.replace("\"", "\"\"")).append("\";");
+            }
+            csv.append("\r\n");
+        }
+
+        try {
+            java.nio.file.Files.write(arquivo.toPath(),
+                csv.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            javax.swing.JOptionPane.showMessageDialog(this, "Lista exportada com sucesso!");
+        } catch (java.io.IOException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Não foi possível salvar. Veja se o arquivo está aberto no Excel.");
+        }
+    }//GEN-LAST:event_ExportarActionPerformed
+
+    private void LimparActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LimparActionPerformed
+        // TODO add your handling code here:
+        pesquisaProfessor.setText("");
+        filtro.aplicar();
+    }//GEN-LAST:event_LimparActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton Exportar;
+    private javax.swing.JButton Limpar;
     private javax.swing.JButton editarProfessor;
     private javax.swing.JButton excluirProfessor;
     private javax.swing.JLabel jLabel1;
