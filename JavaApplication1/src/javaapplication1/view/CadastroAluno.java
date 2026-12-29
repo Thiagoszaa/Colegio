@@ -5,6 +5,7 @@
 package javaapplication1.view;
 import javaapplication1.model.Aluno;
 import javaapplication1.model.Turma;
+import javaapplication1.service.AlunoService;
 
 /**
  *
@@ -16,7 +17,7 @@ public class CadastroAluno extends javax.swing.JPanel {
      * Creates new form CadastroAluno
      */
 private Aluno aluno;
-private java.util.List<Aluno> cadastrados;
+private AlunoService service;
 private int matriculaAtual = 0;   
 public CadastroAluno() {
     initComponents();
@@ -38,8 +39,8 @@ public void preencher(Aluno a) {
 }
 
 // Abre o painel em uma janelinha e devolve os dados (null se cancelar)
-public Aluno abrir(java.awt.Component origem, java.util.List<Aluno> alunos) {
-       this.cadastrados = alunos;
+public Aluno abrir(java.awt.Component origem, AlunoService service) {
+    this.service = service;
     java.awt.Window principal = javax.swing.SwingUtilities.getWindowAncestor(origem);
 
     javax.swing.JDialog janela = new javax.swing.JDialog(
@@ -206,7 +207,7 @@ private void fechar() {
 
     private void btnSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarActionPerformed
         // TODO add your handling code here:
-  String nome = txtNome.getText().trim();
+            String nome = txtNome.getText().trim();
 String cpf = txtCpf.getText().trim();
 
 if (nome.isEmpty() || cpf.isEmpty()) {
@@ -214,20 +215,17 @@ if (nome.isEmpty() || cpf.isEmpty()) {
     return;
 }
 
-if (!cpf.matches("\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}|\\d{11}")) {
+if (!service.cpfValido(cpf)) {
     javax.swing.JOptionPane.showMessageDialog(this, "CPF inválido. Use 000.000.000-00 ou só os 11 números.");
-    txtCpf.requestFocus();
     return;
 }
 
-    cpf = cpf.replaceAll("^(\\d{3})(\\d{3})(\\d{3})(\\d{2})$", "$1.$2.$3-$4");
-    for (Aluno a : cadastrados) {
-        if (a.getCpf().equals(cpf) && a.getMatricula() != matriculaAtual) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Este CPF já está cadastrado para " + a.getNome() + ".");
-            txtCpf.requestFocus();
-            return;
-        }
-    }
+cpf = service.formatarCpf(cpf);
+
+if (service.cpfExiste(cpf, matriculaAtual)) {
+    javax.swing.JOptionPane.showMessageDialog(this, "Este CPF já está cadastrado.");
+    return;
+}
 
 if (cmbTurma.getSelectedIndex() <= 0) {
     javax.swing.JOptionPane.showMessageDialog(this, "Selecione a turma.");
@@ -236,7 +234,6 @@ if (cmbTurma.getSelectedIndex() <= 0) {
 
 Turma turma = Turma.values()[cmbTurma.getSelectedIndex() - 1];
 aluno = new Aluno(0, nome, cpf, txtTelefone.getText().trim(), turma);
-
 fechar();
     }//GEN-LAST:event_btnSalvarActionPerformed
 
