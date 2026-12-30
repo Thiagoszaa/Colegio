@@ -47,14 +47,6 @@ public class AlunoService {
         return null;
     }
 
-    public boolean cpfValido(String cpf) {
-        return cpf.matches("\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}|\\d{11}");
-    }
-
-    public String formatarCpf(String cpf) {
-        return cpf.replaceAll("^(\\d{3})(\\d{3})(\\d{3})(\\d{2})$", "$1.$2.$3-$4");
-    }
-
     public boolean cpfExiste(String cpf, int matriculaAtual) {
         for (Aluno a : alunos) {
             if (a.getCpf().equals(cpf) && a.getMatricula() != matriculaAtual) {
