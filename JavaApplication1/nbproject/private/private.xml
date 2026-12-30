@@ -4,20 +4,14 @@
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
             <file>file:/C:/projeto%20java%20escola/JavaApplication1/src/javaapplication1/JavaApplication1.java</file>
-            <file>file:/C:/projeto%20java%20escola/JavaApplication1/src/javaapplication1/view/TelaAlunos.java</file>
-            <file>file:/C:/projeto%20java%20escola/JavaApplication1/src/javaapplication1/view/inicial.java</file>
             <file>file:/C:/projeto%20java%20escola/JavaApplication1/src/javaapplication1/view/TelaInicial.java</file>
-            <file>file:/C:/projeto%20java%20escola/JavaApplication1/src/javaapplication1/view/TelaTurmas.java</file>
-            <file>file:/C:/projeto%20java%20escola/JavaApplication1/src/javaapplication1/model/Turma.java</file>
-            <file>file:/C:/projeto%20java%20escola/JavaApplication1/src/javaapplication1/view/TelaProfessores.java</file>
-            <file>file:/C:/projeto%20java%20escola/JavaApplication1/src/javaapplication1/view/CadastroAluno.java</file>
-            <file>file:/C:/projeto%20java%20escola/JavaApplication1/src/javaapplication1/model/Aluno.java</file>
-            <file>file:/C:/projeto%20java%20escola/JavaApplication1/src/javaapplication1/view/TelaDisciplinas.java</file>
-            <file>file:/C:/projeto%20java%20escola/JavaApplication1/src/javaapplication1/view/TelaFinanceiro.java</file>
             <file>file:/C:/projeto%20java%20escola/JavaApplication1/src/javaapplication1/model/Professor.java</file>
-            <file>file:/C:/projeto%20java%20escola/JavaApplication1/src/javaapplication1/service/AlunoService.java</file>
-            <file>file:/C:/projeto%20java%20escola/JavaApplication1/src/javaapplication1/view/FiltroTabela.java</file>
+            <file>file:/C:/projeto%20java%20escola/JavaApplication1/src/javaapplication1/view/CadastroAluno.java</file>
             <file>file:/C:/projeto%20java%20escola/JavaApplication1/src/javaapplication1/view/CadastroProfessor.java</file>
+            <file>file:/C:/projeto%20java%20escola/JavaApplication1/src/javaapplication1/service/ProfessorService.java</file>
+            <file>file:/C:/projeto%20java%20escola/JavaApplication1/src/javaapplication1/service/AlunoService.java</file>
+            <file>file:/C:/projeto%20java%20escola/JavaApplication1/src/javaapplication1/model/Turma.java</file>
+            <file>file:/C:/projeto%20java%20escola/JavaApplication1/src/javaapplication1/model/Aluno.java</file>
         </group>
     </open-files>
 </project-private>

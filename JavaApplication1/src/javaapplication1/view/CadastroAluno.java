@@ -6,6 +6,7 @@ package javaapplication1.view;
 import javaapplication1.model.Aluno;
 import javaapplication1.model.Turma;
 import javaapplication1.service.AlunoService;
+import javaapplication1.service.ValidadorCpf;
 
 /**
  *
@@ -208,33 +209,33 @@ private void fechar() {
     private void btnSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarActionPerformed
         // TODO add your handling code here:
             String nome = txtNome.getText().trim();
-String cpf = txtCpf.getText().trim();
+            String cpf = txtCpf.getText().trim();
 
-if (nome.isEmpty() || cpf.isEmpty()) {
-    javax.swing.JOptionPane.showMessageDialog(this, "Preencha o nome e o CPF.");
-    return;
-}
+            if (nome.isEmpty() || cpf.isEmpty()) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Preencha o nome e o CPF.");
+                return;
+            }
 
-if (!service.cpfValido(cpf)) {
-    javax.swing.JOptionPane.showMessageDialog(this, "CPF inválido. Use 000.000.000-00 ou só os 11 números.");
-    return;
-}
+            if (!ValidadorCpf.valido(cpf)) {
+                javax.swing.JOptionPane.showMessageDialog(this, "CPF inválido. Confira os números.");
+                return;
+            }
 
-cpf = service.formatarCpf(cpf);
+            cpf = ValidadorCpf.formatar(cpf);
 
-if (service.cpfExiste(cpf, matriculaAtual)) {
-    javax.swing.JOptionPane.showMessageDialog(this, "Este CPF já está cadastrado.");
-    return;
-}
+            if (service.cpfExiste(cpf, matriculaAtual)) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Este CPF já está cadastrado.");
+                return;
+            }
 
-if (cmbTurma.getSelectedIndex() <= 0) {
-    javax.swing.JOptionPane.showMessageDialog(this, "Selecione a turma.");
-    return;
-}
+            if (cmbTurma.getSelectedIndex() <= 0) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Selecione a turma.");
+                return;
+            }
 
-Turma turma = Turma.values()[cmbTurma.getSelectedIndex() - 1];
-aluno = new Aluno(0, nome, cpf, txtTelefone.getText().trim(), turma);
-fechar();
+            Turma turma = Turma.values()[cmbTurma.getSelectedIndex() - 1];
+            aluno = new Aluno(0, nome, cpf, txtTelefone.getText().trim(), turma);
+            fechar();
     }//GEN-LAST:event_btnSalvarActionPerformed
 
     private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
